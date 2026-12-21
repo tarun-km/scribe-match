@@ -41,6 +41,17 @@ Find, confirm and brief an eligible scribe for a specific exam date, subject and
 - Payments
 - Board integration
 
+## First working slice (matching and briefing)
+
+Stdlib-only Python 3.10+, no installs. It covers the matching core and the briefing sheet. It does not yet cover SMS/WhatsApp, reminders, feedback or a web UI.
+
+```powershell
+python -m scribe_saathi match examples/request.json examples/volunteers.json --today 2027-02-01
+python -m unittest discover -s tests -t .
+```
+
+Matching rules (all must pass): vetted volunteer, same city, subject covered, language covered, completed class at least the scribe minimum, available on the exam date. Offers are ranked by reliability. Each rejection lists its reasons. The scribe minimum defaults to one class above the student's. **Operators must check the board's real rules before relying on this default.** Example data in `examples/` is fictional.
+
 ## Usability bar (non-negotiable)
 
 - Works via WhatsApp-style simple flows and SMS
