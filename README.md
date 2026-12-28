@@ -41,16 +41,52 @@ Find, confirm and brief an eligible scribe for a specific exam date, subject and
 - Payments
 - Board integration
 
-## First working slice (matching and briefing)
+## Run the MVP
 
-Stdlib-only Python 3.10+, no installs. It covers the matching core and the briefing sheet. It does not yet cover SMS/WhatsApp, reminders, feedback or a web UI.
+No install and no internet needed. Open `app/index.html` in a browser, or serve it so that it can be installed and used offline:
 
 ```powershell
-python -m scribe_saathi match examples/request.json examples/volunteers.json --today 2027-02-01
-python -m unittest discover -s tests -t .
+python -m http.server 8000 --bind 127.0.0.1 --directory app
 ```
 
-Matching rules (all must pass): vetted volunteer, same city, subject covered, language covered, completed class at least the scribe minimum, available on the exam date. Offers are ranked by reliability. Each rejection lists its reasons. The scribe minimum defaults to one class above the student's. **Operators must check the board's real rules before relying on this default.** Example data in `examples/` is fictional.
+Then open <http://127.0.0.1:8000>. Run the tests (Node 20 or newer):
+
+```powershell
+node --test tests/
+```
+
+**Try this:** Coordinator > *Maths, Class 10* > tick the box > *Ask Asha* > *Said yes* > ask Ravi as backup > *Said yes* > on Asha choose *Cannot come*. Ravi becomes the scribe.
+
+| | |
+|---|---|
+| ![Home](docs/screenshots/home.png) | ![Ask for a scribe](docs/screenshots/request.png) |
+| ![My exam](docs/screenshots/my-exam.png) | ![Join as a volunteer](docs/screenshots/volunteer.png) |
+| ![Coordinator list](docs/screenshots/coordinator.png) | ![Matching with reasons](docs/screenshots/match.png) |
+| ![Reminders](docs/screenshots/reminders.png) | ![Scribe briefing](docs/screenshots/briefing.png) |
+
+![Four screens on a phone](docs/screenshots/phone.png)
+
+### What works
+
+- Student request, volunteer sign-up, identity check, matching with reasons, ask and confirm, backup, reminders, briefing with quick check, result after the exam
+- English and Hindi screens, three text sizes, extra spacing, listen (if the device has a voice), print
+- Data stays in the browser. You can save a copy, load it, or delete everything
+
+### What is mock
+
+- All people and exams are made up
+- Student, volunteer and coordinator share **one browser**. There is no server and no sign-in, so anyone using that browser can see and change everything
+- The app sends nothing. The coordinator copies the message, or opens WhatsApp or SMS, and records the reply by hand
+- "I checked their identity" is only a button. It is not a vetting process
+
+### What is not built or not checked
+
+- **DRAFT rules.** Who may be a scribe comes from [two official documents](docs/mvp/02-landscape.md#who-may-be-a-scribe-draft-needs-expert-review). No lawyer or exam body has checked our reading. State board and college rules are a guess, and marked as one
+- **DRAFT Hindi.** Machine-drafted, not checked by a native speaker
+- **Not tested with disabled users, volunteers or an NGO**, or with a screen reader, or on a real phone
+- Do not use it for a real student yet
+
+More: [problem](docs/mvp/01-problem.md), [landscape and rules](docs/mvp/02-landscape.md), [solution](docs/mvp/03-solution.md). All app text is in [app/strings.js](app/strings.js).
 
 ## Usability bar (non-negotiable)
 
@@ -74,6 +110,8 @@ Currently word-of-mouth and NGO helplines; this makes availability visible and r
 | Problem | Best existing solution | Covers it | What is still missing |
 |---|---|---:|---|
 | LRN-051 Finding and briefing a scribe for exams | Volunteer scribe groups and NGO helplines (existing networks not verified in detail) | 2/5 | No open platform that matches by subject, language and eligibility rules. |
+
+**Update, December 2026:** two free apps, Scribe Finder and Scribe4.Me, already match scribes with blind students. The gap is narrower than the table says. See [the landscape](docs/mvp/02-landscape.md).
 
 We only build where a real gap remains. If you know a free, working solution we missed, please open an issue: we would rather point people to it than duplicate it.
 
