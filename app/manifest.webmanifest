@@ -1,0 +1,2 @@
+{ "name": "Scribe Saathi", "short_name": "Scribe Saathi", "start_url": "index.html", "display": "standalone", "background_color": "#fafafa", "theme_color": "#fafafa",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }] }
